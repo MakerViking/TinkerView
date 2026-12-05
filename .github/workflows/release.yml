@@ -63,3 +63,51 @@ jobs:
             VERSION=${{ github.ref_name }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
+
+  # Attaches tinkerview.tar.gz to the GitHub release: the tracked tree at this
+  # tag, under a tinkerview/ prefix, ready for `bash install.sh`. The install
+  # docs download it from releases/latest/download/, so the name stays fixed.
+  #
+  # It exists so downloads can be counted: GitHub keeps download_count on
+  # release assets only (source archives and clones are not counted), and
+  # TinkerAtlas's stats collector reads it daily. Never replace an asset that is
+  # already attached: --clobber or delete-asset resets its counter to zero and
+  # GitHub keeps no history, so the lost downloads cannot be recovered.
+  bundle:
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # create the release if missing, upload assets
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Build bundle
+        # git archive honours export-ignore in .gitattributes and contains
+        # tracked files only, so no .env, data or local config can get in.
+        run: |
+          git archive --format=tar.gz --prefix=tinkerview/ -o tinkerview.tar.gz HEAD
+          sha256sum tinkerview.tar.gz > tinkerview.tar.gz.sha256
+          tar -tzf tinkerview.tar.gz | grep -qx 'tinkerview/install.sh'
+          cat tinkerview.tar.gz.sha256
+
+      - name: Attach to release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          # The usual path is `gh release create vX.Y.Z`, which makes the release
+          # before the tag push starts this run. A bare `git push --tags` has no
+          # release yet, so make one rather than leave the bundle nowhere.
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" --verify-tag --title "TinkerView $TAG" --generate-notes
+          fi
+          attached=$(gh release view "$TAG" --json assets --jq '.assets[].name')
+          for f in tinkerview.tar.gz tinkerview.tar.gz.sha256; do
+            if printf '%s\n' "$attached" | grep -qxF "$f"; then
+              echo "$f is already attached to $TAG; leaving it (replacing it zeroes its download count)"
+            else
+              gh release upload "$TAG" "$f"
+            fi
+          done

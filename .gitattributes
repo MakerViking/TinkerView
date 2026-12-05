@@ -1,0 +1,5 @@
+# Left out of `git archive`, i.e. the tinkerview.tar.gz release bundle
+# (.github/workflows/release.yml) and GitHub's source archives.
+.github/       export-ignore
+CLAUDE.md      export-ignore
+.gitattributes export-ignore

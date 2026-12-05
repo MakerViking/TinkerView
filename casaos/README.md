@@ -17,7 +17,7 @@ running and restart with the machine.
 ssh <user>@casaos.local
 sudo mkdir -p /DATA/AppData/tinkerview && sudo chown "$USER" /DATA/AppData/tinkerview
 cd /DATA/AppData/tinkerview
-curl -fsSL https://github.com/MakerViking/TinkerView/archive/refs/tags/v1.1.0.tar.gz \
+curl -fsSL https://github.com/MakerViking/TinkerView/releases/latest/download/tinkerview.tar.gz \
   | tar xz --strip-components=1
 bash install.sh
 ```

@@ -20,11 +20,11 @@ with [unraid/README.md](../unraid/README.md) or [casaos/README.md](../casaos/REA
 
 ## The installer
 
-Run it from a clone of the repository:
+Run it from the latest release (or from a `git clone` of the repository):
 
 ```sh
-git clone https://github.com/MakerViking/TinkerView.git
-cd TinkerView
+mkdir tinkerview && cd tinkerview
+curl -fsSL https://github.com/MakerViking/TinkerView/releases/latest/download/tinkerview.tar.gz | tar xz --strip-components=1
 ./install.sh --dry-run    # prints what it would do, changes nothing
 ./install.sh              # guided
 ```

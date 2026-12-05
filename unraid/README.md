@@ -32,7 +32,7 @@ Open the Unraid terminal (top right of the web UI) and run:
 ```bash
 mkdir -p /mnt/user/appdata/tinkerview
 cd /mnt/user/appdata/tinkerview
-curl -fsSL https://github.com/MakerViking/TinkerView/archive/refs/tags/v1.1.0.tar.gz \
+curl -fsSL https://github.com/MakerViking/TinkerView/releases/latest/download/tinkerview.tar.gz \
   | tar xz --strip-components=1
 ```
 
@@ -128,7 +128,7 @@ so keep your copy:
 ```bash
 cd /mnt/user/appdata/tinkerview
 cp frigate/config.yml /tmp/frigate-config.keep
-curl -fsSL https://github.com/MakerViking/TinkerView/archive/refs/tags/<new-tag>.tar.gz \
+curl -fsSL https://github.com/MakerViking/TinkerView/releases/latest/download/tinkerview.tar.gz \
   | tar xz --strip-components=1
 cp /tmp/frigate-config.keep frigate/config.yml
 bash install.sh              # re-applies the hardware preset block and your COMPOSE_FILE
