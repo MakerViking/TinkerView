@@ -146,11 +146,14 @@ path.
 ### 1. The installer (recommended)
 
 ```sh
-git clone https://github.com/MakerViking/TinkerView.git
-cd TinkerView
+mkdir tinkerview && cd tinkerview
+curl -fsSL https://github.com/MakerViking/TinkerView/releases/latest/download/tinkerview.tar.gz | tar xz --strip-components=1
 ./install.sh --dry-run     # shows what it would do, changes nothing
 ./install.sh               # guided
 ```
+
+That downloads the latest release. A `git clone` of the repository works the same way,
+if you would rather update with `git pull`.
 
 The installer detects your GPU, suggests a preset, asks before it changes or starts
 anything, and prints the exact `docker compose` command it used. It creates `.env` (mode
